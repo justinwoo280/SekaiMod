@@ -58,7 +58,7 @@ const testSingBox14Config = `{
       "server": "ewp.example.com",
       "server_port": 443,
       "uuid": "01234567-89ab-cdef-0123-456789abcdef",
-      "server_public_key": "X2jpIR7dIx1fopZbDutNwo628IvU3vhJsL1x5kn5YeU=",
+      "server_public_key": "MHYwEAYHKoZIzj0CAQYFK4EEACIDYgAErjyVx5blMqqv5fCpKPwzrKe/l72N0qrY5ofddstU7Arem67FkBmfze4bbTAW79Mc4WphWICX+c45cLQIgryt3ddNtsS9Uu7fBA3NdwJHTyl1/V1NRAE6pcuxiLQTptTC",
       "server_id": "ewp-server",
       "route_epoch": 1,
       "tls": {

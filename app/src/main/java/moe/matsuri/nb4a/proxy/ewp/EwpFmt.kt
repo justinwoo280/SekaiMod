@@ -36,7 +36,7 @@ fun buildSingBoxOutboundEwpBean(bean: EwpBean): Outbound_EwpOptions {
         server = bean.serverAddress
         server_port = bean.serverPort
         uuid = bean.uuid
-        // EWP/v2.3: pin the server's Ed25519 signing identity and the
+        // EWP/v2.4: pin the server's ECDSA P-384 signing identity and the
         // server_id bound into the handshake transcript.
         server_public_key = bean.serverPublicKey
         server_id = bean.serverId
@@ -148,7 +148,7 @@ private fun buildEwpTransport(bean: EwpBean): V2RayTransportOptions? {
 //                         Link scheme
 // =================================================================
 //
-//   ewp://<uuid>@host:port?pk=<ed25519-pub>&sid=<server-id>&type=ws
+//   ewp://<uuid>@host:port?pk=<pkix-ecdsa-p384-pub>&sid=<server-id>&type=ws
 //        &host=...&path=...&sni=...&alpn=...
 //        &fp=chrome&insecure=0&ech=1&echQs=public.example
 //        &early_server_finished=1
@@ -167,7 +167,7 @@ fun EwpBean.toUri(): String {
         builder.encodedFragment(name.urlSafe())
     }
 
-    // EWP/v2.3: server Ed25519 signing identity public key + server_id.
+    // EWP/v2.4: server ECDSA P-384 signing identity public key + server_id.
     if (serverPublicKey.isNotBlank()) builder.addQueryParameter("pk", serverPublicKey)
     if (serverId.isNotBlank()) builder.addQueryParameter("sid", serverId)
     routeEpoch?.let { if (it > 0) builder.addQueryParameter("re", it.toString()) }
@@ -222,7 +222,7 @@ fun parseEwp(url: String): EwpBean {
         name = link.fragment
         uuid = link.username
 
-        // EWP/v2.3: server Ed25519 signing identity + server_id.
+        // EWP/v2.4: server ECDSA P-384 signing identity + server_id.
         // ("sk" from v2.1 links is base64 X25519 and cannot be reused;
         // it is intentionally ignored so old links fail loudly at
         // connect time instead of silently misbinding identity.)

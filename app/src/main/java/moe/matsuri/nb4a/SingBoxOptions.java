@@ -4801,23 +4801,23 @@ public class SingBoxOptions {
 
         public String uuid;
 
-        // EWP/v2.3 server signing identity public key (base64 Ed25519).
+        // EWP/v2.4 server signing identity public key (base64 PKIX ECDSA P-384).
         // The client pins this identity and verifies the server's
         // signatures on short-term outer keys and transcripts.
         // Maps to sing-box EWPOutboundOptions.server_public_key.
         public String server_public_key;
 
-        // EWP/v2.3 server_id: must match the server's "server_id"
+        // EWP/v2.4 server_id: must match the server's "server_id"
         // exactly; it is bound into the handshake transcript and every
         // signed short-term outer key.
         // Maps to sing-box EWPOutboundOptions.server_id.
         public String server_id;
 
-        // EWP/v2.3 route_epoch: 0 unless the operator rotates route
+        // EWP/v2.4 route_epoch: 0 unless the operator rotates route
         // tags; must match the server when non-zero.
         public Long route_epoch;
 
-        // EWP/v2.3.1 opt-in for the early server Finished handshake
+        // EWP/v2.4.1 opt-in for the early server Finished handshake
         // schedule. The server must enable it too.
         public Boolean early_server_finished;
 

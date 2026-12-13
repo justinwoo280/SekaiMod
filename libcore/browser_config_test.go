@@ -50,7 +50,7 @@ func TestBrowserAndroidSystemStoreConfig(t *testing.T) {
 					service.MustRegister[adapter.CertificateStore](ctx, store)
 					extra := ""
 					if protocol == "ewp" {
-						extra = `"server_public_key":"X2jpIR7dIx1fopZbDutNwo628IvU3vhJsL1x5kn5YeU=","server_id":"test",`
+				extra = `"server_public_key":"MHYwEAYHKoZIzj0CAQYFK4EEACIDYgAErjyVx5blMqqv5fCpKPwzrKe/l72N0qrY5ofddstU7Arem67FkBmfze4bbTAW79Mc4WphWICX+c45cLQIgryt3ddNtsS9Uu7fBA3NdwJHTyl1/V1NRAE6pcuxiLQTptTC","server_id":"test",`
 					}
 					tlsExtra := ""
 					switch security {

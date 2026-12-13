@@ -37,33 +37,33 @@ public class EwpBean extends XHTTPBean {
     // --------------------------------------- core
     public String uuid;
     /**
-     * EWP/v2.3 server signing identity public key (base64-encoded
-     * 32-byte Ed25519 public key). The client pins this identity and
+     * EWP/v2.4 server signing identity public key (base64-encoded PKIX
+     * ECDSA P-384 public key). The client pins this identity and
      * verifies the server's signatures on short-term outer keys and
      * handshake transcripts. Generate the server's keypair with
      * `sing-box generate ewp-keypair`; the PublicKey goes here.
      *
      * Replaces v2.1's serverStaticPubKey (base64 X25519): v2.3 moved
-     * the server identity from a static X25519 key to an Ed25519
+     * the server identity from a static X25519 key to an ECDSA P-384
      * signing identity with signed short-term outer keys (forward
      * secrecy over the rotation window). Old v2.1 profiles cannot be
      * migrated automatically — the key material is incompatible and
-     * every v2.3 server has a fresh Ed25519 identity anyway.
+     * every v2.4 server has a fresh signing identity anyway.
      */
     public String serverPublicKey;
     /**
-     * EWP/v2.3 server_id: names the listener in the handshake
+      * EWP/v2.4 server_id: names the listener in the handshake
      * transcript and in every signed short-term outer key. Must match
      * the server's "server_id" exactly or the handshake is rejected.
      */
     public String serverId;
     /**
-     * EWP/v2.3 route_epoch: 0 unless the operator rotates route tags.
+     * EWP/v2.4 route_epoch: 0 unless the operator rotates route tags.
      * Must match the server's "route_epoch" when non-zero.
      */
     public Integer routeEpoch;
     /**
-     * EWP/v2.3.1 opt-in for the early server Finished handshake schedule.
+     * EWP/v2.4.1 opt-in for the early server Finished handshake schedule.
      * The server must enable the same option; the default remains legacy.
      */
     public Boolean earlyServerFinished;
@@ -140,11 +140,11 @@ public class EwpBean extends XHTTPBean {
         // v0: initial layout (EWP/v2.0)
         // v1: + serverStaticPubKey (EWP/v2.1 opt-in)
         // v2: + xhttp transport fields
-        // v3: EWP/v2.3 — replaced serverStaticPubKey with
-        //     serverPublicKey (Ed25519) + serverId + routeEpoch
+        // v3: EWP/v2.4 — replaced serverStaticPubKey with
+        //     serverPublicKey (ECDSA P-384) + serverId + routeEpoch
         // v4: + Browser XHTTP transport switch
         // v5: + optional gRPC framing
-        // v6: + EWP/v2.3.1 early server Finished opt-in
+        // v6: + EWP/v2.4.1 early server Finished opt-in
         // v7: + imported XHTTP extra (no layout change for other profiles)
         boolean withExtra = hasXHTTPExtra();
         output.writeInt(withExtra ? 7 : 6);
@@ -208,9 +208,9 @@ public class EwpBean extends XHTTPBean {
             routeEpoch = input.readInt();
         } else {
             // v1/v2 stored serverStaticPubKey (base64 X25519) here.
-            // Read and DISCARD it: v2.3 server identities are Ed25519
+            // Read and DISCARD it: v2.4 server identities are ECDSA P-384
             // and cannot be derived from the old key. The user must
-            // re-enter the server's Ed25519 public key and server_id.
+            // re-enter the server's signing public key and server_id.
             if (version >= 1) {
                 input.readString();
             }
