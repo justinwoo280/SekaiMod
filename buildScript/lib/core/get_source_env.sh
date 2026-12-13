@@ -23,20 +23,20 @@
 #     the default raw format stays compatible with stock Xray.
 #   - EWP UDP adapters preserve IPv4, IPv6 and domain destinations through
 #     both DialContext and ListenPacket.
-#   - EWP/v2.3.1 (sing-ewp pseudo-version): ticket resumption skips
+#   - EWP/v2.4.1 (sing-ewp pseudo-version): ticket resumption skips
 #     HelloRetry and currently takes 2 RTT to authenticated application data;
-#     rejected/expired tickets silently fall back to the full v2.3 handshake.
+#     rejected/expired tickets silently fall back to the full v2.4 handshake.
 #     Every resumption still runs a fresh hybrid X25519+ML-KEM exchange
 #     (tickets never feed session keys); no 0-RTT. Capability negotiation
-#     requires a v2.3.1 server and is not an automatic v2.3.0 downgrade.
+#     requires a v2.4.1 server and is not an automatic v2.4.0 downgrade.
 #     The sing-box outbound enables it with zero config surface.
-#   - EWP/v2.3 (sing-ewp v0.3.0): six-stage authenticated handshake with
-#     full transcript binding, Ed25519 server signing identity + signed
+#   - EWP/v2.4 (sing-ewp 1fbae3c): six-stage authenticated handshake with
+#     full transcript binding, ECDSA P-384/SHA-384 server signing identity + signed
 #     short-term outer keys (replacing the v2.1 static X25519 server key),
 #     hybrid X25519+ML-KEM-768 session keys, stateless cookie + admission
 #     control, in-window replay rejection, AnyTLS-style opening-phase
 #     refragmentation, and async TCP/UDP handoff fixes (gRPC/xhttp).
-#     Config: outbound takes uuid + server_public_key + server_id
+#     Config: outbound takes uuid + PKIX server_public_key + server_id
 #     (+ route_epoch); inbound takes users + signing_private_key + server_id.
 #   - Ordinary XHTTP uses the sing-xhttp revision pinned in libcore/go.mod.
 #     The bridge supports custom headers, padding and session placement, plus
@@ -57,5 +57,5 @@
 #     platform.Interface) re-applied; oomprofile parses /proc/self/maps
 #     locally instead of linkname'ing runtime/pprof internals (Go 1.26
 #     rejects pull-mode linkname); CI follows the fork's 1.13.x workflows.
-export COMMIT_SING_BOX="ac6b79b971499da873df3271e692558041389e1d"
+export COMMIT_SING_BOX="c44c35481063054f0cc209c6fe6be3249f5be7e4"
 export COMMIT_LIBNEKO="1c47a3af71990a7b2192e03292b4d246c308ef0b"
