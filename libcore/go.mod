@@ -43,7 +43,7 @@ require (
 	github.com/huin/goupnp v1.3.0 // indirect
 	github.com/jackpal/go-nat-pmp v1.0.2 // indirect
 	github.com/jsimonetti/rtnetlink v1.4.1 // indirect
-	github.com/justinwoo280/sing-ewp v0.3.2-0.20261023015301-0b89075e7185 // indirect
+	github.com/justinwoo280/sing-ewp v0.3.2-0.20261212234053-1fbae3c30542 // indirect
 	github.com/justinwoo280/sing-lwip v0.0.0-20261127171519-35273e959645 // indirect
 	github.com/justinwoo280/sing-lwip/lib/android_386 v0.0.0-20261127171514-f242056c4121 // indirect
 	github.com/justinwoo280/sing-lwip/lib/android_amd64 v0.0.0-20261127171514-f242056c4121 // indirect
