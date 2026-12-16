@@ -171,11 +171,6 @@ abstract class StandardV2RaySettingsActivity : ProfileSettingsActivity<StandardV
         }
 
         xhttpBrowser.preference.isVisible = browserCapable
-        xhttpBrowser.preference.setOnPreferenceChangeListener { _, newValue ->
-            currentBrowser = newValue as Boolean
-            updateBrowserView()
-            true
-        }
         xhttpGRPCFraming.preference.setOnPreferenceChangeListener { _, newValue ->
             currentGRPCFraming = newValue as Boolean
             updateBrowserView()
@@ -197,7 +192,7 @@ abstract class StandardV2RaySettingsActivity : ProfileSettingsActivity<StandardV
             echCategory.isEnabled = !realityOn
             realityPubKeyPref?.isEnabled = !echOn
             realityShortIdPref?.isEnabled = !echOn
-            disableRealityPqcPref?.isEnabled = realityOn && !echOn
+            disableRealityPqcPref?.isEnabled = realityOn && !echOn && !currentBrowser
         }
         syncTlsCamouflageMutex()
         realityPubKeyPref?.setOnPreferenceChangeListener { _, _ ->
@@ -206,6 +201,12 @@ abstract class StandardV2RaySettingsActivity : ProfileSettingsActivity<StandardV
         }
         enableEchPref?.setOnPreferenceChangeListener { _, _ ->
             view?.post { syncTlsCamouflageMutex() }
+            true
+        }
+        xhttpBrowser.preference.setOnPreferenceChangeListener { _, newValue ->
+            currentBrowser = newValue as Boolean
+            updateBrowserView()
+            syncTlsCamouflageMutex()
             true
         }
 

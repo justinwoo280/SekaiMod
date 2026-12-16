@@ -144,11 +144,6 @@ class EwpSettingsActivity : ProfileSettingsActivity<EwpBean>() {
             updateTransportView(newValue as String)
             true
         }
-        xhttpBrowser.preference.setOnPreferenceChangeListener { _, newValue ->
-            currentBrowser = newValue as Boolean
-            updateBrowserView()
-            true
-        }
         xhttpGRPCFraming.preference.setOnPreferenceChangeListener { _, newValue ->
             currentGRPCFraming = newValue as Boolean
             updateBrowserView()
@@ -180,7 +175,7 @@ class EwpSettingsActivity : ProfileSettingsActivity<EwpBean>() {
             echCategory?.isEnabled = !realityOn
             realityPubKeyPref?.isEnabled = !echOn
             realityShortIdPref?.isEnabled = !echOn
-            disableRealityPqcPref?.isEnabled = realityOn && !echOn
+            disableRealityPqcPref?.isEnabled = realityOn && !echOn && !currentBrowser
         }
         syncMutex()
         realityPubKeyPref?.setOnPreferenceChangeListener { _, _ ->
@@ -188,6 +183,12 @@ class EwpSettingsActivity : ProfileSettingsActivity<EwpBean>() {
         }
         enableEchPref?.setOnPreferenceChangeListener { _, _ ->
             view?.post { syncMutex() }; true
+        }
+        xhttpBrowser.preference.setOnPreferenceChangeListener { _, newValue ->
+            currentBrowser = newValue as Boolean
+            updateBrowserView()
+            syncMutex()
+            true
         }
     }
 }
