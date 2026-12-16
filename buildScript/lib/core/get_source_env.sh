@@ -3,7 +3,7 @@
 #     lifecycle cleanup and resolver-aware ECH for upload/download TLS.
 #   - REALITY clients expose a compatibility switch for disabling the
 #     X25519MLKEM768 hybrid key share when a target cannot handle it.
-#   - sing-tun lwip@a36374c plus sing/dev@9b11dbe; Go remains the default.
+#   - sing-tun lwip@a36374c plus sing/dev@5380e42; Go remains the default.
 #   - Go userspace TUN stack as the default, with optional static-CGO lwIP;
 #     system, gVisor and mixed remain selectable. Native dependencies are
 #     pinned together with the sing-tun integration in libcore/go.mod.
