@@ -1,5 +1,5 @@
 # sing-box mod 1.14.x line, which carries:
-#   - Upstream v1.14.9 maintenance, merged at local commit ad3863d2, with scoped
+#   - Upstream v1.14.9 maintenance, merged at local commit 326164b4, with scoped
 #     lifecycle cleanup and resolver-aware ECH for upload/download TLS.
 #   - sing-tun lwip@a36374c plus sing/dev@9b11dbe; Go remains the default.
 #   - Go userspace TUN stack as the default, with optional static-CGO lwIP;
@@ -57,5 +57,5 @@
 #     platform.Interface) re-applied; oomprofile parses /proc/self/maps
 #     locally instead of linkname'ing runtime/pprof internals (Go 1.26
 #     rejects pull-mode linkname); CI follows the fork's 1.13.x workflows.
-export COMMIT_SING_BOX="ad3863d2cb2e74de853565949b07e305575dd65a"
+export COMMIT_SING_BOX="326164b43ac3f9106562e57122a6ec71b2a37c1a"
 export COMMIT_LIBNEKO="1c47a3af71990a7b2192e03292b4d246c308ef0b"
