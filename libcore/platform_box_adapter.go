@@ -53,6 +53,9 @@ func (a *boxPlatformInterfaceAdapter) UsePlatformNetworkInterfaces() bool {
 	return a.boxPlatformInterfaceWrapper.UsePlatformInterfaceGetter()
 }
 
+// UnderAppStore is not applicable to the Android client wrapper.
+func (a *boxPlatformInterfaceAdapter) UnderAppStore() bool { return false }
+
 func (a *boxPlatformInterfaceAdapter) NetworkInterfaces() ([]adapter.NetworkInterface, error) {
 	return a.boxPlatformInterfaceWrapper.Interfaces()
 }
