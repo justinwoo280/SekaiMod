@@ -52,6 +52,7 @@ class EwpSettingsActivity : ProfileSettingsActivity<EwpBean>() {
     private val utlsFingerprint = pbm.add(PreferenceBinding(Type.Text, "utlsFingerprint"))
     private val realityPubKey = pbm.add(PreferenceBinding(Type.Text, "realityPubKey"))
     private val realityShortId = pbm.add(PreferenceBinding(Type.Text, "realityShortId"))
+    private val disableX25519MLKEM768 = pbm.add(PreferenceBinding(Type.Bool, "disableX25519MLKEM768"))
 
     private val enableECH = pbm.add(PreferenceBinding(Type.Bool, "enableECH"))
     private val echConfig = pbm.add(PreferenceBinding(Type.Text, "echConfig"))
@@ -170,6 +171,7 @@ class EwpSettingsActivity : ProfileSettingsActivity<EwpBean>() {
         val echCategory = findPreference<androidx.preference.Preference>("serverECHCategory")
         val realityPubKeyPref = findPreference<EditTextPreference>("realityPubKey")
         val realityShortIdPref = findPreference<EditTextPreference>("realityShortId")
+        val disableRealityPqcPref = findPreference<androidx.preference.SwitchPreference>("disableX25519MLKEM768")
         val enableEchPref = findPreference<androidx.preference.SwitchPreference>("enableECH")
 
         fun syncMutex() {
@@ -178,6 +180,7 @@ class EwpSettingsActivity : ProfileSettingsActivity<EwpBean>() {
             echCategory?.isEnabled = !realityOn
             realityPubKeyPref?.isEnabled = !echOn
             realityShortIdPref?.isEnabled = !echOn
+            disableRealityPqcPref?.isEnabled = realityOn && !echOn
         }
         syncMutex()
         realityPubKeyPref?.setOnPreferenceChangeListener { _, _ ->

@@ -189,6 +189,8 @@
     <string name="http_path">HTTP 路径</string>
     <string name="show_bottom_bar">像 SagerNet 一样显示底栏</string>
     <string name="utls_fingerprint">uTLS 指纹</string>
+    <string name="reality_disable_x25519mlkem768">禁用 REALITY X25519MLKEM768</string>
+    <string name="reality_disable_x25519mlkem768_summary">兼容模式：不发送混合后量子密钥交换</string>
     <string name="grpc_service_name">gRPC 服务名称</string>
     <string name="alpn">应用层协议协商</string>
     <string name="group_duplicate">重复:

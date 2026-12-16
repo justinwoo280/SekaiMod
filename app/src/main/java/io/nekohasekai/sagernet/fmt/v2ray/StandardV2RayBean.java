@@ -33,6 +33,8 @@ public abstract class StandardV2RayBean extends XHTTPBean {
 
     public String realityShortId;
 
+    public Boolean disableX25519MLKEM768;
+
 
     // --------------------------------------- //
 
@@ -95,6 +97,7 @@ public abstract class StandardV2RayBean extends XHTTPBean {
 
         if (realityPubKey == null) realityPubKey = "";
         if (realityShortId == null) realityShortId = "";
+        if (disableX25519MLKEM768 == null) disableX25519MLKEM768 = false;
 
         if (enableECH == null) enableECH = false;
         if (JavaUtil.isNullOrBlank(echConfig)) echConfig = "";
@@ -110,7 +113,7 @@ public abstract class StandardV2RayBean extends XHTTPBean {
     @Override
     public void serialize(ByteBufferOutput output) {
         boolean withExtra = hasXHTTPExtra();
-        output.writeInt(withExtra ? 9 : 8);
+        output.writeInt(withExtra ? 11 : 10);
         super.serialize(output);
         output.writeString(uuid);
         output.writeString(encryption);
@@ -180,6 +183,7 @@ public abstract class StandardV2RayBean extends XHTTPBean {
         output.writeInt(muxConcurrency);
         output.writeBoolean(Boolean.TRUE.equals(xhttpGRPCFraming));
         if (withExtra) output.writeString(xhttpExtra);
+        output.writeBoolean(Boolean.TRUE.equals(disableX25519MLKEM768));
     }
 
     @Override
@@ -294,6 +298,7 @@ public abstract class StandardV2RayBean extends XHTTPBean {
         }
         xhttpGRPCFraming = version >= 8 && input.readBoolean();
         xhttpExtra = version >= 9 ? input.readString() : "";
+        disableX25519MLKEM768 = version >= 10 && input.readBoolean();
     }
 
     public boolean isVLESS() {

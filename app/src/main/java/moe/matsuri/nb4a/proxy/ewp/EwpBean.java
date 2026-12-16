@@ -84,6 +84,7 @@ public class EwpBean extends XHTTPBean {
     // --------------------------------------- Reality (kept for completeness)
     public String realityPubKey;
     public String realityShortId;
+    public Boolean disableX25519MLKEM768;
 
     // --------------------------------------- TLS fragmentation (anti-censor)
     public Boolean tlsFragment;
@@ -122,6 +123,7 @@ public class EwpBean extends XHTTPBean {
 
         if (realityPubKey == null) realityPubKey = "";
         if (realityShortId == null) realityShortId = "";
+        if (disableX25519MLKEM768 == null) disableX25519MLKEM768 = false;
 
         if (tlsFragment == null) tlsFragment = false;
         if (tlsRecordFragment == null) tlsRecordFragment = false;
@@ -146,8 +148,9 @@ public class EwpBean extends XHTTPBean {
         // v5: + optional gRPC framing
         // v6: + EWP/v2.4.1 early server Finished opt-in
         // v7: + imported XHTTP extra (no layout change for other profiles)
+        // v8: + REALITY X25519MLKEM768 compatibility switch
         boolean withExtra = hasXHTTPExtra();
-        output.writeInt(withExtra ? 7 : 6);
+        output.writeInt(withExtra ? 9 : 8);
         super.serialize(output);
 
         output.writeString(uuid);
@@ -194,6 +197,7 @@ public class EwpBean extends XHTTPBean {
         output.writeBoolean(Boolean.TRUE.equals(xhttpGRPCFraming));
         output.writeBoolean(Boolean.TRUE.equals(earlyServerFinished));
         if (withExtra) output.writeString(xhttpExtra);
+        output.writeBoolean(Boolean.TRUE.equals(disableX25519MLKEM768));
     }
 
     @Override
@@ -273,6 +277,7 @@ public class EwpBean extends XHTTPBean {
         xhttpGRPCFraming = version >= 5 && input.readBoolean();
         earlyServerFinished = version >= 6 && input.readBoolean();
         xhttpExtra = version >= 7 ? input.readString() : "";
+        disableX25519MLKEM768 = version >= 8 && input.readBoolean();
     }
 
     @NotNull

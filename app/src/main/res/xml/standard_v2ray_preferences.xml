@@ -201,6 +201,11 @@
             app:key="realityShortId"
             app:title="Reality ShortId"
             app:useSimpleSummaryProvider="true" />
+        <SwitchPreference
+            app:icon="@drawable/ic_baseline_security_24"
+            app:key="disableX25519MLKEM768"
+            app:summary="@string/reality_disable_x25519mlkem768_summary"
+            app:title="@string/reality_disable_x25519mlkem768" />
     </PreferenceCategory>
 
     <PreferenceCategory

@@ -44,6 +44,7 @@ abstract class StandardV2RaySettingsActivity : ProfileSettingsActivity<StandardV
     private val utlsFingerprint = pbm.add(PreferenceBinding(Type.Text, "utlsFingerprint"))
     private val realityPubKey = pbm.add(PreferenceBinding(Type.Text, "realityPubKey"))
     private val realityShortId = pbm.add(PreferenceBinding(Type.Text, "realityShortId"))
+    private val disableX25519MLKEM768 = pbm.add(PreferenceBinding(Type.Bool, "disableX25519MLKEM768"))
 
     private val enableECH = pbm.add(PreferenceBinding(Type.Bool, "enableECH"))
     private val echConfig = pbm.add(PreferenceBinding(Type.Text, "echConfig"))
@@ -188,6 +189,7 @@ abstract class StandardV2RaySettingsActivity : ProfileSettingsActivity<StandardV
 
         val realityPubKeyPref = findPreference<EditTextPreference>("realityPubKey")
         val realityShortIdPref = findPreference<EditTextPreference>("realityShortId")
+        val disableRealityPqcPref = findPreference<androidx.preference.SwitchPreference>("disableX25519MLKEM768")
         val enableEchPref = findPreference<androidx.preference.SwitchPreference>("enableECH")
         fun syncTlsCamouflageMutex() {
             val realityOn = !realityPubKeyPref?.text.isNullOrBlank()
@@ -195,6 +197,7 @@ abstract class StandardV2RaySettingsActivity : ProfileSettingsActivity<StandardV
             echCategory.isEnabled = !realityOn
             realityPubKeyPref?.isEnabled = !echOn
             realityShortIdPref?.isEnabled = !echOn
+            disableRealityPqcPref?.isEnabled = realityOn && !echOn
         }
         syncTlsCamouflageMutex()
         realityPubKeyPref?.setOnPreferenceChangeListener { _, _ ->

@@ -72,6 +72,9 @@ private fun buildEwpTLS(bean: EwpBean): OutboundTLSOptions {
                 enabled = true
                 public_key = bean.realityPubKey
                 short_id = bean.realityShortId
+                if (!browser && bean.disableX25519MLKEM768 == true) {
+                    disable_x25519mlkem768 = true
+                }
             }
             if (fp.isNullOrBlank()) fp = "chrome"
         }

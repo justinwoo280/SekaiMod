@@ -248,6 +248,24 @@ class BrowserXhttpTest {
         }
     }
 
+    @Test fun realityCanDisableX25519MLKEM768ForNativeTls() {
+        val standard = buildSingBoxOutboundStandardV2RayBean(vless().apply {
+            xhttpBrowser = false
+            realityPubKey = "test-reality-key"
+            realityShortId = "abcd"
+            disableX25519MLKEM768 = true
+        }) as Outbound_VLESSOptions
+        val ewp = buildSingBoxOutboundEwpBean(ewp().apply {
+            xhttpBrowser = false
+            realityPubKey = "test-reality-key"
+            realityShortId = "abcd"
+            disableX25519MLKEM768 = true
+        })
+
+        assertTrue(standard.tls.reality.disable_x25519mlkem768)
+        assertTrue(ewp.tls.reality.disable_x25519mlkem768)
+    }
+
     @Test fun browserEchKeepsLookupNameAndNativeAlpn() {
         val standard = buildSingBoxOutboundStandardV2RayBean(vless().apply {
             enableECH = true
