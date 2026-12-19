@@ -1,5 +1,6 @@
 # sing-box mod 1.14.x line, which carries:
-#   - Upstream v1.14.9 maintenance, merged at local commit 7bb8e29c, with scoped
+#   - Upstream v1.14.9 maintenance, published as v1.14.9-mod.1 at commit
+#     3e66871c, with scoped
 #     lifecycle cleanup and resolver-aware ECH for upload/download TLS.
 #   - REALITY clients expose a compatibility switch for disabling the
 #     X25519MLKEM768 hybrid key share when a target cannot handle it.
@@ -59,5 +60,5 @@
 #     platform.Interface) re-applied; oomprofile parses /proc/self/maps
 #     locally instead of linkname'ing runtime/pprof internals (Go 1.26
 #     rejects pull-mode linkname); CI follows the fork's 1.13.x workflows.
-export COMMIT_SING_BOX="7bb8e29c4ac14a44eebb8061e7ed59853df8e437"
+export COMMIT_SING_BOX="3e66871c01675f612c6a54b32926a75179993df1"
 export COMMIT_LIBNEKO="1c47a3af71990a7b2192e03292b4d246c308ef0b"
