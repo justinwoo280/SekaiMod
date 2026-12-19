@@ -297,7 +297,9 @@ public abstract class StandardV2RayBean extends XHTTPBean {
             muxConcurrency = input.readInt();
         }
         xhttpGRPCFraming = version >= 8 && input.readBoolean();
-        xhttpExtra = version >= 9 ? input.readString() : "";
+        // Version 9 was the previous extra layout. Version 10 is the new
+        // no-extra layout; version 11 carries the extra in that layout.
+        xhttpExtra = version == 9 || version >= 11 ? input.readString() : "";
         disableX25519MLKEM768 = version >= 10 && input.readBoolean();
     }
 

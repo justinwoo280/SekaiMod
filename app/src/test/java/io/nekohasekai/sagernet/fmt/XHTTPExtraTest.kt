@@ -147,7 +147,7 @@ class XHTTPExtraTest {
             val old = decode(link(protocol))
             old.customOutboundJson = "{\"detour\":\"direct\"}"
             val bytes = KryoConverters.serialize(old)
-            assertEquals(if (protocol == "ewp") 6 else 8, ByteBufferInput(bytes).readInt())
+            assertEquals(if (protocol == "ewp") 8 else 10, ByteBufferInput(bytes).readInt())
             val bean = old.clone() as XHTTPBean
             assertEquals("", bean.xhttpExtra)
             assertEquals(old.customOutboundJson, bean.customOutboundJson)

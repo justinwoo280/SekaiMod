@@ -185,11 +185,11 @@ class BrowserXhttpTest {
             customConfigJson = "{\"log\":{\"level\":\"debug\"}}"
         }
         val restoredStandard = VMessBean().apply {
-            deserializeFromBuffer(ByteBufferInput(legacyBytes(standard, 7)))
+            deserializeFromBuffer(ByteBufferInput(legacyBytes(standard, 7, trailingBytes = 6)))
             initializeDefaultValues()
         }
         val restoredEwp = EwpBean().apply {
-            deserializeFromBuffer(ByteBufferInput(legacyBytes(ewp, 4, trailingBytes = 6)))
+            deserializeFromBuffer(ByteBufferInput(legacyBytes(ewp, 4, trailingBytes = 7)))
             initializeDefaultValues()
         }
         assertFalse(restoredStandard.xhttpGRPCFraming)

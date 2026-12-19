@@ -276,7 +276,10 @@ public class EwpBean extends XHTTPBean {
         packetEncoding = input.readInt();
         xhttpGRPCFraming = version >= 5 && input.readBoolean();
         earlyServerFinished = version >= 6 && input.readBoolean();
-        xhttpExtra = version >= 7 ? input.readString() : "";
+        // Version 7 stored the extra before the REALITY compatibility field
+        // was added. Version 8 is the new no-extra layout; version 9 carries
+        // the extra in that new layout.
+        xhttpExtra = version == 7 || version >= 9 ? input.readString() : "";
         disableX25519MLKEM768 = version >= 8 && input.readBoolean();
     }
 
