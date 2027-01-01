@@ -10,7 +10,13 @@ test ! -e app/libs/libcore.aar
 mkdir verification
 report=$PWD/verification
 work=$(mktemp -d)
-trap 'rm -rf "$work"' EXIT
+cleanup() {
+  # Go makes downloaded module directories read-only by default. Limit
+  # permission changes to this job's temporary tree, without following links.
+  find "$work" -type d ! -writable -exec chmod u+w -- {} +
+  rm -rf -- "$work"
+}
+trap cleanup EXIT
 
 for jdk in "${JAVA_HOME:-}" /usr/lib/jvm/*17* "$HOME"/.sdkman/candidates/java/17*; do
   if [[ -n $jdk && -x "$jdk/bin/javac" && $("$jdk/bin/javac" -version 2>&1) == 'javac 17.'* ]]; then

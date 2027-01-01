@@ -63,6 +63,7 @@ def check_artifacts(version):
                 (".SF", ".RSA", ".DSA", ".EC")) for n in names), f"v1 signature: {path}")
             require(data[apk.start_dir - 16:apk.start_dir] != b"APK Sig Block 42", f"APK signed: {path}")
             library = check_native(apk.read(libraries[0]), abi, version)
+            require(library == native[abi], f"APK and AAR contain different native libraries: {abi}")
         signer = subprocess.run([tools / "apksigner", "verify", path], capture_output=True, text=True)
         require(signer.returncode == 1 and "DOES NOT VERIFY" in signer.stdout + signer.stderr,
                 f"unexpected signature verification: {path}")
