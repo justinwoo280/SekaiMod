@@ -1,0 +1,24 @@
+workflow:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "1.14.x" && $CI_COMMIT_REF_PROTECTED == "true"'
+
+verify-preview:
+  tags: [cm-linux-x64]
+  timeout: 100m
+  variables:
+    GIT_STRATEGY: clone
+    GIT_DEPTH: "0"
+  script:
+    # Pass tools, not runner credentials or signing inputs, to the build.
+    - >-
+      env -i HOME="$HOME" PATH="$PATH" LANG=C.UTF-8
+      ANDROID_HOME="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+      JAVA_HOME="${JAVA_HOME_17_X64:-${JAVA_HOME:-}}"
+      bash buildScript/ci/verify-preview.sh
+  artifacts:
+    when: always
+    expire_in: 7 days
+    paths:
+      - verification/
+    reports:
+      junit: app/build/test-results/testPreviewReleaseUnitTest/TEST-*.xml

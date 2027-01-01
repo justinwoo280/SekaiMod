@@ -30,7 +30,7 @@ class XHTTPExtraTest {
         "xmux":{"maxConcurrency":"2-9","hKeepAlivePeriod":-1}
     }"""
     private val uuid = "11111111-2222-3333-4444-555555555555"
-    private val publicKey = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+    private val publicKey = "MHYwEAYHKoZIzj0CAQYFK4EEACIDYgAErjyVx5blMqqv5fCpKPwzrKe/l72N0qrY5ofddstU7Arem67FkBmfze4bbTAW79Mc4WphWICX+c45cLQIgryt3ddNtsS9Uu7fBA3NdwJHTyl1/V1NRAE6pcuxiLQTptTC"
 
     private fun link(protocol: String, extra: String? = null): String {
         val builder = "https://$uuid@127.0.0.1:24443/".toHttpUrl().newBuilder()

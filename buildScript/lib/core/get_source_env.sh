@@ -1,6 +1,6 @@
 # sing-box mod 1.14.x line, which carries:
-#   - Upstream v1.14.9 maintenance, published as v1.14.9-mod.1 at commit
-#     3e66871c, with scoped
+#   - Upstream v1.14.9 maintenance, published as v1.14.9-mod.2 at commit
+#     cd2c827b, with scoped
 #     lifecycle cleanup and resolver-aware ECH for upload/download TLS.
 #   - REALITY clients expose a compatibility switch for disabling the
 #     X25519MLKEM768 hybrid key share when a target cannot handle it.
@@ -8,11 +8,11 @@
 #   - Go userspace TUN stack as the default, with optional static-CGO lwIP;
 #     system, gVisor and mixed remain selectable. Native dependencies are
 #     pinned together with the sing-tun integration in libcore/go.mod.
-#   - Cronet Chromium 154.0.8037.49, Chrome Root Store v45 and root-derived
+#   - Cronet Chromium 154.0.8037.49, Chrome Root Store v46 and root-derived
 #     Trust Anchor IDs.
 #   - sing-lwip wrapper 35273e959645 and native f242056c4121 pin lwIP b69a0c1,
 #     with UDP backpressure/quota, GSO retransmission and fragment reliability fixes.
-#   - Cronet wrapper/native c67c5dc12708 and all ffdf7fe53517 include selective
+#   - Cronet wrapper/native a9ca5fd594d3 and all e1c9332b9f39 include selective
 #     async socket scheduling, Naive resolver/reset, C-header initialization,
 #     BSD UDP EOF and Windows TCP metrics fixes from the maintained native fork.
 #   - Browser XHTTP selects HTTP/3 with tls.alpn=["h3"] and routes UDP through
@@ -24,8 +24,8 @@
 #     native HTTP/2 pool fixes and smaller initial packet-up buffers.
 #   - Browser XHTTP stream-one and opt-in protobuf/gRPC streaming framing;
 #     the default raw format stays compatible with stock Xray.
-#   - EWP UDP adapters preserve IPv4, IPv6 and domain destinations through
-#     both DialContext and ListenPacket.
+#   - EWP f87553adcea3 preserves complete UDP datagrams across read deadlines
+#     and sniffing, and transfers decoded payload ownership to the adapter.
 #   - EWP/v2.4.1 (sing-ewp pseudo-version): ticket resumption skips
 #     HelloRetry and currently takes 2 RTT to authenticated application data;
 #     rejected/expired tickets silently fall back to the full v2.4 handshake.
@@ -33,7 +33,7 @@
 #     (tickets never feed session keys); no 0-RTT. Capability negotiation
 #     requires a v2.4.1 server and is not an automatic v2.4.0 downgrade.
 #     The sing-box outbound enables it with zero config surface.
-#   - EWP/v2.4 (sing-ewp 1fbae3c): six-stage authenticated handshake with
+#   - EWP/v2.4: six-stage authenticated handshake with
 #     full transcript binding, ECDSA P-384/SHA-384 server signing identity + signed
 #     short-term outer keys (replacing the v2.1 static X25519 server key),
 #     hybrid X25519+ML-KEM-768 session keys, stateless cookie + admission
@@ -60,5 +60,5 @@
 #     platform.Interface) re-applied; oomprofile parses /proc/self/maps
 #     locally instead of linkname'ing runtime/pprof internals (Go 1.26
 #     rejects pull-mode linkname); CI follows the fork's 1.13.x workflows.
-export COMMIT_SING_BOX="3e66871c01675f612c6a54b32926a75179993df1"
+export COMMIT_SING_BOX="cd2c827b15a05acefe841b9cfc4069fb2d1710bd"
 export COMMIT_LIBNEKO="1c47a3af71990a7b2192e03292b4d246c308ef0b"
